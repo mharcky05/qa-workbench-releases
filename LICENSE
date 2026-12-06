@@ -1,0 +1,18 @@
+QA Workbench
+Copyright (c) 2026 mharcky05. All rights reserved.
+
+You may download, install and use the QA Workbench installer and app published
+in this repository's Releases, for personal or work use, at no cost.
+
+You may not sell, rent or redistribute the app or installer, modify or reverse
+engineer it, or publish it elsewhere, without written permission.
+
+The app includes third-party open-source components (such as Electron, Next.js,
+React, xterm.js and node-pty) under their own licenses, which are installed with
+the app.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE
+SOFTWARE.
