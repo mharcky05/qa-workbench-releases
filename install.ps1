@@ -8,7 +8,8 @@ param(
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 
-$release = Invoke-RestMethod -Uri $Api -Headers @{ "User-Agent" = "qa-workbench-install" }
+try { $release = Invoke-RestMethod -Uri $Api -Headers @{ "User-Agent" = "qa-workbench-install" } }
+catch { throw "No QA Workbench release could be found ($($_.Exception.Message)). A 404 means nothing is published yet: ask the owner to publish a release at https://github.com/mharcky05/qa-workbench-releases/releases. A name that cannot be resolved means no internet connection." }
 $exe = $release.assets | Where-Object { $_.name -match '^QA-Workbench-Setup-[\d.]+\.exe$' } | Select-Object -First 1
 $sum = $release.assets | Where-Object { $_.name -eq "$($exe.name).sha256" } | Select-Object -First 1
 if (-not $exe -or -not $sum) { throw "The latest release has no installer and checksum. Download it by hand from the Releases page." }
