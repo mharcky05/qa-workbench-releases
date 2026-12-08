@@ -4,7 +4,7 @@
 
 # QA Workbench
 
-**A desktop workbench for manual software testing.**<br />
+**A desktop workbench for software testing.**<br />
 Requirements, test cases, runs, bugs, traceability and release reports, laid out along the testing life cycle.
 
 [![Latest release](https://img.shields.io/github/v/release/mharcky05/qa-workbench-releases?style=flat-square&label=release)](https://github.com/mharcky05/qa-workbench-releases/releases/latest)
@@ -18,7 +18,7 @@ Requirements, test cases, runs, bugs, traceability and release reports, laid out
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
-[**Install**](#install) · [**Quick tour**](#quick-tour) · [**Roadmap**](#roadmap) · [**Security**](SECURITY.md)
+[**Install**](#install) · [**Quick tour**](#quick-tour) · [**Backup**](#data) · [**Security**](SECURITY.md)
 
 <br />
 
@@ -37,7 +37,7 @@ Requirements, test cases, runs, bugs, traceability and release reports, laid out
   <tr>
     <td width="50%" valign="top">
       <h3>Built around the STLC</h3>
-      The left rail follows the testing life cycle: requirements, test plan, runs, bugs, traceability and releases. The overview says where you are and what to do next.
+      Laid out like a code editor: a left bar that follows the testing life cycle, an explorer tree, project tabs, resizable panels and a command palette. The overview says where you are and what to do next.
     </td>
     <td width="50%" valign="top">
       <h3>Requirements to test cases</h3>
@@ -74,20 +74,54 @@ Requirements, test cases, runs, bugs, traceability and release reports, laid out
       One click loads "Demo: Login app" with requirements, cases, a run with every status, a bug and a release, so you can explore before entering your own work.
     </td>
   </tr>
+  <tr>
+    <td valign="top">
+      <h3>Capture bugs</h3>
+      One button saves the browser panel's page, its console errors and failed requests on a test case; "Draft bug" carries them over. Selected terminal output can go into a bug too.
+    </td>
+    <td valign="top">
+      <h3>Automation</h3>
+      Run Playwright and Bruno tests into a run, or import JUnit, CTRF and Katalon results. The matrix shows what is automated. Helpers for recording tests, accessibility, page speed, load checks and CI.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>Jira</h3>
+      Create a Jira issue from a bug and refresh its status. Your API token stays in an environment variable on your PC.
+    </td>
+    <td valign="top">
+      <h3>Optional AI</h3>
+      Off by default. With your own key or gateway it answers how-to questions, drafts cases and Playwright code, and tidies bug reports. You see what is sent first.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h3>Daily work</h3>
+      Runs take an environment and a due date, and the overview lists what needs attention. Re-run a fixed bug's case in one click, and copy a daily log built from today's work.
+    </td>
+    <td valign="top">
+      <h3>Make it yours</h3>
+      Six themes, an accent color, background patterns or your own picture, interface size and font. A title builder writes bug titles as "Platform | Env | Section: Issue".
+    </td>
+  </tr>
 </table>
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/run.png" alt="A test run with Pass, Fail and Blocked cases, and a PowerShell terminal below" /></td>
+    <td width="50%"><img src="docs/images/run.png" alt="A test run with Pass, Fail and Blocked cases and the failed case open" /></td>
     <td width="50%"><img src="docs/images/rtm.png" alt="The traceability matrix with the help panel open" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Test run</b>: results per case, with a terminal tab underneath</sub></td>
+    <td align="center"><sub><b>Test run</b>: results per case, with the bug drafted from the failure</sub></td>
     <td align="center"><sub><b>Traceability</b>: every requirement to its cases, results and bugs, with help on the right</sub></td>
   </tr>
 </table>
+
+<img src="docs/images/automation.png" alt="The Automation page with a card for each tool" width="100%" />
+
+<p align="center"><sub><b>Automation</b>: one card per tool, with what it does and whether it is ready</sub></p>
 
 <a id="install"></a>
 
@@ -109,30 +143,38 @@ This gets the latest [release](https://github.com/mharcky05/qa-workbench-release
 ## Quick tour
 
 1. Click **Load sample project** and open it.
-2. Follow the overview's **Next step** link, or go down the left rail from top to bottom.
+2. Follow the overview's **Next step** link, or go down the left bar from top to bottom.
 3. On **Runs**, open RUN-001, mark a case with <kbd>P</kbd>, <kbd>F</kbd> or <kbd>B</kbd>, and draft a bug from a failure.
 4. Press <kbd>F1</kbd> on any screen to see what it is for.
 
 | Keys                             | Action                                              |
 | -------------------------------- | --------------------------------------------------- |
 | Ctrl+K                           | Command palette: go to a page, action or record     |
-| F1 or ?                          | Help panel for the current screen                   |
+| F1                               | Help panel for the current screen                   |
 | P / F / B                        | Mark the selected case Pass, Fail or Blocked (runs) |
 | Ctrl+Enter                       | Save the open test case form                        |
 | Esc                              | Close the open form, palette or help panel          |
 | Ctrl+click a localhost link      | Open it in the browser panel (terminal)             |
 | Ctrl+V / Ctrl+C with a selection | Paste / copy in a terminal                          |
 
-<a id="roadmap"></a>
+<a id="data"></a>
 
-## Roadmap
+## Your data: backup and restore
 
-- [x] STLC layout, command palette, help panel, Learn page and sample project
-- [x] Desktop app with terminal and browser panels, installer and one-line install
-- [ ] QA lead features: defect lifecycle and retest queue, suites, risk-based priority, exit criteria and sign-off, metrics dashboard
-- [ ] Integrations: run Bruno collections and Playwright tests, create Jira issues
-- [ ] Optional AI help (off by default, your own key)
-- [ ] Screenshots, console errors and terminal output straight into bug drafts
+The installed app keeps everything in `%APPDATA%\qa-workbench\data` on your PC: the database (`qa.db`), screenshots and database backups. Updating or uninstalling the app leaves it there. **Settings > Data and backup** shows the folder.
+
+**Back up everything** (close the app first):
+
+```powershell
+Copy-Item "$env:APPDATA\qa-workbench\data" "$HOME\Documents\qa-backup-$(Get-Date -Format yyyyMMdd-HHmmss)" -Recurse
+```
+
+Or, with the app open, press **Back up now** in Settings. That copies the database only (not screenshots) into `data\backups`, and the newest 5 are kept.
+
+**Restore** (close the app first):
+
+- From a copied folder: rename `data` to `data-old`, copy your saved folder to the same place and name it `data`.
+- From a file in `backups`: rename `qa.db` to `qa-old.db` (move `qa.db-wal` and `qa.db-shm` out too, if you see them), copy the backup file into `data` and rename the copy to `qa.db`.
 
 ## Security
 
