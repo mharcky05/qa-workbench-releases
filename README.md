@@ -80,8 +80,8 @@ Requirements, test cases, runs, bugs, traceability and release reports, laid out
       One button saves the browser panel's page, its console errors and failed requests on a test case; "Draft bug" carries them over. Selected terminal output can go into a bug too.
     </td>
     <td valign="top">
-      <h3>Automation</h3>
-      Run Playwright and Bruno tests into a run, or import JUnit, CTRF and Katalon results. The matrix shows what is automated. Helpers for recording tests, accessibility, page speed, load checks and CI.
+      <h3>Test, all in one place</h3>
+      One Test page lists every kind of test, grouped: manual runs, Playwright, Bruno, accessibility, page speed, load checks, JUnit, CTRF and Katalon imports, and your saved commands. Pick one, see if it is ready, press one button.
     </td>
   </tr>
   <tr>
@@ -119,9 +119,9 @@ Requirements, test cases, runs, bugs, traceability and release reports, laid out
   </tr>
 </table>
 
-<img src="docs/images/automation.png" alt="The Automation page with a card for each tool" width="100%" />
+<img src="docs/images/automation.png" alt="The Test page: a grouped list of every kind of test, with Run Playwright tests open" width="100%" />
 
-<p align="center"><sub><b>Automation</b>: one card per tool, with what it does and whether it is ready</sub></p>
+<p align="center"><sub><b>Test</b>: every kind of test in one list; each entry shows what it does, whether it is ready, and one button</sub></p>
 
 <a id="install"></a>
 
